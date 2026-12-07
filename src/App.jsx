@@ -76,7 +76,7 @@ const TAILWIND_THEME = {
 };
 
 export default function App() {
-  const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [phone, setPhone] = useState("");
   const [consent, setConsent] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -177,55 +177,70 @@ export default function App() {
           aria-label="Wedding video invitation"
           className="relative w-full aspect-[9/16] bg-light-primary-container overflow-hidden"
         >
-          <img
-            src={HERO_IMAGE_URL}
-            alt="Golden hour stone courtyard with cascading white jasmine and brass temple bells"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-light-inverse-surface/55 via-transparent to-light-inverse-surface/90" />
+          {isVideoPlaying ? (
+            <video
+              src="/demo.mp4"
+              poster={HERO_IMAGE_URL}
+              controls
+              autoPlay
+              playsInline
+              onEnded={() => setIsVideoPlaying(false)}
+              aria-label="Wedding video"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          ) : (
+            <>
+              <img
+                src={HERO_IMAGE_URL}
+                alt="Golden hour stone courtyard with cascading white jasmine and brass temple bells"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-light-inverse-surface/55 via-transparent to-light-inverse-surface/90" />
 
-          <header className="absolute top-0 left-0 right-0 z-10 px-page-margin pt-gutter-md flex items-center justify-between gap-gutter-sm">
-            <div className="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-inverse-surface/65 border border-light-on-primary/20">
-              <span className="font-display text-title-md text-light-on-primary">S2</span>
-              <span className="font-label text-label-sm text-light-on-primary/85 uppercase tracking-wider">
-                Smart Invite
-              </span>
-            </div>
+              <header className="absolute top-0 left-0 right-0 z-10 px-page-margin pt-gutter-md flex items-center justify-between gap-gutter-sm">
+                <div className="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-inverse-surface/65 border border-light-on-primary/20">
+                  <span className="font-display text-title-md text-light-on-primary">S2</span>
+                  <span className="font-label text-label-sm text-light-on-primary/85 uppercase tracking-wider">
+                    Smart Invite
+                  </span>
+                </div>
 
-            <span className="px-3 py-1.5 rounded-full bg-light-inverse-surface/65 border border-light-on-primary/20 font-label text-label-sm text-light-on-primary tabular-nums uppercase tracking-wider">
-              15 · 12 · 26
-            </span>
-          </header>
+                <span className="px-3 py-1.5 rounded-full bg-light-inverse-surface/65 border border-light-on-primary/20 font-label text-label-sm text-light-on-primary tabular-nums uppercase tracking-wider">
+                  15 · 12 · 26
+                </span>
+              </header>
 
-          <div className="absolute bottom-0 left-0 right-0 z-10 px-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md">
-            <div className="flex items-center justify-between gap-gutter-sm">
               <button
                 type="button"
-                onClick={() => setIsVideoOpen(true)}
+                onClick={() => setIsVideoPlaying(true)}
                 aria-label="Play wedding film"
-                className="inline-flex items-center gap-gutter-xs px-4 py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md transition-transform duration-state-change hover:scale-[1.02] active:scale-[0.98]"
+                className="absolute left-1/2 top-1/2 z-10 inline-flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-light-surface-container-lowest/90 text-light-primary shadow-xl transition-transform duration-state-change hover:scale-105 active:scale-95"
               >
                 <span
-                  className="material-symbols-outlined text-title-md"
+                  className="material-symbols-outlined text-display-lg"
                   style={{ fontVariationSettings: "'FILL' 1" }}
                   aria-hidden="true"
                 >
                   play_arrow
                 </span>
               </button>
-            </div>
 
-            <div className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-md text-light-on-primary/85 uppercase tracking-widest">
-                Wedding Invitation
-              </span>
-              <h1 className="font-display text-display-lg-mobile text-light-on-primary text-balance">
-                S. Arun{" "}
-                <span className="italic font-normal text-light-secondary-container">&amp;</span>{" "}
-                R. Divya
-              </h1>
-            </div>
-          </div>
+              <div className="absolute bottom-0 left-0 right-0 z-10 px-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md">
+                <div className="flex flex-col gap-gutter-xs">
+                  <span className="font-label text-label-md text-light-on-primary/85 uppercase tracking-widest">
+                    Wedding Invitation
+                  </span>
+                  <h1 className="font-display text-display-lg-mobile text-light-on-primary text-balance">
+                    S. Arun{" "}
+                    <span className="italic font-normal text-light-secondary-container">
+                      &amp;
+                    </span>{" "}
+                    R. Divya
+                  </h1>
+                </div>
+              </div>
+            </>
+          )}
         </section>
 
         {/* Main Content */}
@@ -361,46 +376,6 @@ export default function App() {
         </footer>
       </div>
 
-      {/* Video Modal */}
-      {isVideoOpen && (
-        <div
-          onClick={() => setIsVideoOpen(false)}
-          className="fixed inset-0 z-50 bg-light-inverse-surface/80 flex items-center justify-center p-page-margin"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Wedding Video Preview"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xs rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm"
-          >
-            <div className="flex items-center justify-between">
-              <span className="font-title text-title-md text-light-on-surface">
-                S. Arun &amp; R. Divya · 9:16
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsVideoOpen(false)}
-                aria-label="Close video preview"
-                className="w-8 h-8 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface"
-              >
-                <span className="material-symbols-outlined text-title-md">close</span>
-              </button>
-            </div>
-            <div className="relative aspect-[9/16] rounded-lg overflow-hidden bg-light-primary-container">
-              <video
-                src="/demo.mp4"
-                poster={HERO_IMAGE_URL}
-                controls
-                autoPlay
-                playsInline
-                aria-label="Wedding video"
-                className="w-full h-full object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
