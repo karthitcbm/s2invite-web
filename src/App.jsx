@@ -202,6 +202,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setIsVideoOpen(true)}
+                aria-label="Play wedding film"
                 className="inline-flex items-center gap-gutter-xs px-4 py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md transition-transform duration-state-change hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span
@@ -211,7 +212,6 @@ export default function App() {
                 >
                   play_arrow
                 </span>
-                <span>Watch Film · 9:16</span>
               </button>
             </div>
 
@@ -388,22 +388,15 @@ export default function App() {
               </button>
             </div>
             <div className="relative aspect-[9/16] rounded-lg overflow-hidden bg-light-primary-container">
-              <img
-                src={HERO_IMAGE_URL}
-                alt="Wedding video preview frame"
-                className="w-full h-full object-cover"
+              <video
+                src="/demo.mp4"
+                poster={HERO_IMAGE_URL}
+                controls
+                autoPlay
+                playsInline
+                aria-label="Wedding video"
+                className="w-full h-full object-contain"
               />
-              <div className="absolute inset-0 bg-light-inverse-surface/40 flex flex-col items-center justify-center gap-gutter-xs p-gutter-md text-center">
-                <span
-                  className="material-symbols-outlined text-display-lg text-light-on-primary"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  movie
-                </span>
-                <span className="font-body text-body-md text-light-on-primary">
-                  Wedding video reel ready
-                </span>
-              </div>
             </div>
           </div>
         </div>
